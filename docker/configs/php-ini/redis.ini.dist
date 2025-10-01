@@ -1,0 +1,14 @@
+; Enable redis extension module
+extension = redis.so
+
+; phpredis can be used to store PHP sessions.
+; To do this, uncomment and configure below
+
+; RPM note : save_handler and save_path are defined
+; for mod_php, in /etc/httpd/conf.d/php.conf
+; for php-fpm, in /etc/php-fpm.d/*conf
+
+;  Use redis as a session handler
+session.save_handler=redis
+;  Defines a comma separated list of server urls to use for session storage
+session.save_path="%%redis.host%%:6379

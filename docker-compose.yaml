@@ -1,0 +1,18 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: app_php
+    volumes:
+      - .:/var/www
+    environment:
+      APP_ENV: dev
+      COMPOSER_ALLOW_SUPERUSER: '1'
+      VIRTUAL_HOST: my-app.my_namespace.local
+
+
+networks:
+    default:
+        name: my_network
+        external: true
